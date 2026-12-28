@@ -1,0 +1,22 @@
+=== HELIOS v1.3 PREPARATION ===
+Base commit:
+a5374fa HELIOS: implement adaptive mathematical discovery v1.2
+
+Python:
+Python 3.14.11
+
+v1.2 files:
+adaptive_results.txt
+agent_a.py
+agent_a_adaptive.py
+agent_a_degree4.py
+agent_b.py
+agent_b_adaptive.py
+negative_control_results.txt
+run_adaptive.py
+run_negative_control.py
+run_v12.py
+v12_first_run.txt
+
+v1.3 directory:
+drwx------. 2 u0_a677 u0_a677 3452 Dec 28 22:42 v13

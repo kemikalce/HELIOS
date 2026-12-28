@@ -1,0 +1,47 @@
+11:HYPOTHESES = {
+12-    "linear_2x_plus_1": lambda x: 2*x + 1,
+13-    "linear_3x_plus_1": lambda x: 3*x + 1,
+14-    "quadratic_x2_plus_1": lambda x: x*x + 1,
+15-    "quadratic_x2_plus_3x_plus_1": lambda x: x*x + 3*x + 1,
+16-    "quadratic_x2_plus_2x_plus_6": lambda x: x*x + 2*x + 6,
+17-    "cubic_x3_plus_1": lambda x: x**3 + 1,
+18-    "exponential_2x": lambda x: 2**x,
+19-    "exponential_2x_plus_1": lambda x: 2**x + 1,
+20-    "periodic_mod3": lambda x: x % 3
+21-}
+--
+71:        predictions = [HYPOTHESES[h](x) for h in survivors]
+72-        counts = [predictions.count(v) for v in set(predictions)]
+73-
+74-        # Prefer many distinct predictions and balanced partitions.
+75-        score = (
+76-            len(set(predictions)),
+77-            -sum(c*c for c in counts)
+78-        )
+79-
+80-        if best_score is None or score > best_score:
+81-            best_score = score
+--
+98:        survivors = list(HYPOTHESES)
+99-        observations = {}
+100-        events = []
+101-        query_budget = 8
+102-
+103-        for _ in range(query_budget):
+104-            x = choose_question(
+105-                survivors, observations, range(0, 16)
+106-            )
+107-
+108-            if x is None:
+--
+123:                if HYPOTHESES[name](x) == y
+124-            ]
+125-
+126-            events.append({
+127-                "question": x,
+128-                "answer": y,
+129-                "hypotheses_before": previous,
+130-                "hypotheses_after": len(survivors)
+131-            })
+132-
+133-            if len(survivors) <= 1:

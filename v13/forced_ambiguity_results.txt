@@ -1,0 +1,19 @@
+{
+  "status": "AMBIGUOUS",
+  "queries_used": 1,
+  "observations": {
+    "5": 41
+  },
+  "remaining_hypotheses": [
+    "quadratic_x2_plus_3x_plus_1",
+    "quadratic_x2_plus_2x_plus_6"
+  ],
+  "question_selection_history": [
+    {
+      "question": 5,
+      "answer": 41,
+      "hypotheses_before": 9,
+      "hypotheses_after": 2
+    }
+  ]
+}

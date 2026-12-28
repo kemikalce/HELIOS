@@ -1,0 +1,16 @@
+{
+  "status": "UNKNOWN",
+  "queries_used": 1,
+  "observations": {
+    "5": 51
+  },
+  "remaining_hypotheses": [],
+  "question_selection_history": [
+    {
+      "question": 5,
+      "answer": 51,
+      "hypotheses_before": 8,
+      "hypotheses_after": 0
+    }
+  ]
+}

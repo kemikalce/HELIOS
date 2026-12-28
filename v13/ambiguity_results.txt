@@ -1,0 +1,18 @@
+{
+  "status": "DISCOVERED_WITHIN_LIBRARY",
+  "queries_used": 1,
+  "observations": {
+    "6": 55
+  },
+  "remaining_hypotheses": [
+    "quadratic_x2_plus_3x_plus_1"
+  ],
+  "question_selection_history": [
+    {
+      "question": 6,
+      "answer": 55,
+      "hypotheses_before": 9,
+      "hypotheses_after": 1
+    }
+  ]
+}
