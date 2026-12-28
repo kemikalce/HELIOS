@@ -1,0 +1,56 @@
+{
+  "experiment": "HELIOS v1.4 Experiment 003",
+  "status": "PASS",
+  "model_rejected": true,
+  "training_observations": [
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 11
+    },
+    {
+      "x": 3,
+      "y": 18
+    },
+    {
+      "x": 4,
+      "y": 29
+    }
+  ],
+  "inferred_model": {
+    "status": "MODEL_CONSTRUCTED",
+    "degree": 4,
+    "newton_coefficients": [
+      "2",
+      "4",
+      "1",
+      "1",
+      "1"
+    ],
+    "predictions": {
+      "5": "47",
+      "6": "76"
+    }
+  },
+  "unseen_verification": [
+    {
+      "x": 5,
+      "predicted": "47",
+      "actual": 48,
+      "prediction_correct": false
+    },
+    {
+      "x": 6,
+      "predicted": "76",
+      "actual": 83,
+      "prediction_correct": false
+    }
+  ]
+}

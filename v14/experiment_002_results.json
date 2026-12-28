@@ -1,0 +1,78 @@
+{
+  "experiment": "HELIOS v1.4 Experiment 002",
+  "status": "PASS",
+  "training_observations": [
+    {
+      "x": 0,
+      "y": 11
+    },
+    {
+      "x": 1,
+      "y": 22
+    },
+    {
+      "x": 2,
+      "y": 53
+    },
+    {
+      "x": 3,
+      "y": 158
+    },
+    {
+      "x": 4,
+      "y": 439
+    }
+  ],
+  "inferred_model": {
+    "status": "MODEL_CONSTRUCTED",
+    "degree": 4,
+    "newton_coefficients": [
+      "11",
+      "11",
+      "20",
+      "54",
+      "48"
+    ],
+    "predictions": {
+      "5": "1046",
+      "6": "2177",
+      "7": "4078",
+      "9": "11414",
+      "12": "37103"
+    }
+  },
+  "sequential_validation": [
+    {
+      "x": 5,
+      "predicted": "1046",
+      "actual": 1046,
+      "passed": true
+    },
+    {
+      "x": 6,
+      "predicted": "2177",
+      "actual": 2177,
+      "passed": true
+    }
+  ],
+  "additional_holdouts": [
+    {
+      "x": 7,
+      "predicted": "4078",
+      "actual": 4078,
+      "passed": true
+    },
+    {
+      "x": 9,
+      "predicted": "11414",
+      "actual": 11414,
+      "passed": true
+    },
+    {
+      "x": 12,
+      "predicted": "37103",
+      "actual": 37103,
+      "passed": true
+    }
+  ]
+}

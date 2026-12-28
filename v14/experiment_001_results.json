@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "training_observations": [
+    {
+      "x": 0,
+      "y": 11
+    },
+    {
+      "x": 1,
+      "y": 22
+    },
+    {
+      "x": 2,
+      "y": 53
+    },
+    {
+      "x": 3,
+      "y": 158
+    },
+    {
+      "x": 4,
+      "y": 439
+    }
+  ],
+  "inferred_model": {
+    "status": "MODEL_CONSTRUCTED",
+    "degree": 4,
+    "newton_coefficients": [
+      "11",
+      "11",
+      "20",
+      "54",
+      "48"
+    ],
+    "predictions": {
+      "7": "4078",
+      "9": "11414",
+      "12": "37103"
+    }
+  },
+  "holdout_verification": [
+    {
+      "x": 7,
+      "predicted": 4078.0,
+      "actual": 4078,
+      "passed": true
+    },
+    {
+      "x": 9,
+      "predicted": 11414.0,
+      "actual": 11414,
+      "passed": true
+    },
+    {
+      "x": 12,
+      "predicted": 37103.0,
+      "actual": 37103,
+      "passed": true
+    }
+  ]
+}
