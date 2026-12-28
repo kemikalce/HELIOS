@@ -1,0 +1,10 @@
+HELIOS v1.5 AUTONOMOUS DISCOVERY
+Known-rule discovery: PASS
+Adaptive questioning: PASS
+Unseen prediction verification: PASS
+Unknown-rule rejection: PASS
+All integration tests passed.
+
+Known-rule questions: [{'question': 2, 'answer': 5, 'candidates_before': 2, 'candidates_after': 1}]
+Holdout results: [{'x': 6, 'predicted': '65', 'actual': 65, 'passed': True}, {'x': 7, 'predicted': '129', 'actual': 129, 'passed': True}]
+Unknown-rule status: UNKNOWN

@@ -1,0 +1,9 @@
+HELIOS v1.5 ADAPTIVE QUESTION SELECTION
+Distinguishing input selection: PASS
+Previously observed inputs excluded: PASS
+No-discrimination detection: PASS
+Insufficient-hypothesis detection: PASS
+All tests passed.
+
+Selected question: 2
+Prediction groups: {'4': 1, '5': 1}

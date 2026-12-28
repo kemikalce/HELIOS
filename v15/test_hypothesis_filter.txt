@@ -1,0 +1,7 @@
+HELIOS v1.5 HYPOTHESIS ELIMINATION
+Competing hypotheses: PASS
+Contradiction elimination: PASS
+Single candidate retention: PASS
+Ambiguity preservation: PASS
+Unknown detection: PASS
+All tests passed.

@@ -1,0 +1,6 @@
+HELIOS v1.5 HYPOTHESIS ENGINE
+Polynomial test: PASS
+Exponential test: PASS
+Periodic test: PASS
+Unseen prediction test: PASS
+All tests passed.

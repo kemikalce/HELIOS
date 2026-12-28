@@ -1,0 +1,49 @@
+
+========== test_hypothesis_engine.py ==========
+HELIOS v1.5 HYPOTHESIS ENGINE
+Polynomial test: PASS
+Exponential test: PASS
+Periodic test: PASS
+Unseen prediction test: PASS
+All tests passed.
+
+========== test_hypothesis_filter.py ==========
+HELIOS v1.5 HYPOTHESIS ELIMINATION
+Competing hypotheses: PASS
+Contradiction elimination: PASS
+Single candidate retention: PASS
+Ambiguity preservation: PASS
+Unknown detection: PASS
+All tests passed.
+
+========== test_question_selector.py ==========
+HELIOS v1.5 ADAPTIVE QUESTION SELECTION
+Distinguishing input selection: PASS
+Previously observed inputs excluded: PASS
+No-discrimination detection: PASS
+Insufficient-hypothesis detection: PASS
+All tests passed.
+
+Selected question: 2
+Prediction groups: {'4': 1, '5': 1}
+
+========== test_discovery_controller.py ==========
+HELIOS v1.5 AUTONOMOUS DISCOVERY
+Known-rule discovery: PASS
+Adaptive questioning: PASS
+Unseen prediction verification: PASS
+Unknown-rule rejection: PASS
+All integration tests passed.
+
+Known-rule questions: [{'question': 2, 'answer': 5, 'candidates_before': 2, 'candidates_after': 1}]
+Holdout results: [{'x': 6, 'predicted': '65', 'actual': 65, 'passed': True}, {'x': 7, 'predicted': '129', 'actual': 129, 'passed': True}]
+Unknown-rule status: UNKNOWN
+
+========== test_adversarial.py ==========
+HELIOS v1.5 ADVERSARIAL VALIDATION
+Misleading training observations: PASS
+False generalisation detection: PASS
+Failed holdout prevents discovery: PASS
+Final status: INCONCLUSIVE
+Holdout results: [{'x': 6, 'predicted': '65', 'actual': 999, 'passed': False}, {'x': 7, 'predicted': '129', 'actual': 999, 'passed': False}]
+All adversarial tests passed.

@@ -1,0 +1,7 @@
+HELIOS v1.5 ADVERSARIAL VALIDATION
+Misleading training observations: PASS
+False generalisation detection: PASS
+Failed holdout prevents discovery: PASS
+Final status: INCONCLUSIVE
+Holdout results: [{'x': 6, 'predicted': '65', 'actual': 999, 'passed': False}, {'x': 7, 'predicted': '129', 'actual': 999, 'passed': False}]
+All adversarial tests passed.
