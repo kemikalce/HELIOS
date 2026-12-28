@@ -1,0 +1,464 @@
+========== README ==========
+# HELIOS v1.1: Round-Trip Communication and Independent Decoding
+
+A computational simulation. No extraterrestrial contact or external transmission.
+Clean implementation from the research brief: the v1.0 source was not available.
+
+## Run (Python 3 standard library only, no install)
+    python -m unittest discover -s tests -t . -v
+    python run_experiments.py      # writes results/results.json
+
+## Layout
+- helios/expr.py: expression trees, evaluation, seeded generator
+- helios/transport.py: framing, CRC-32, triple repetition, noise
+- helios/agents.py: Speaker (private language, native decoder), Learner
+- docs/REPORT.md: audit, protocol, results, limitations, roadmap
+
+Termux: `pkg install python`. Not yet tested on Termux.
+
+========== EXPERIMENT REPORT ==========
+# HELIOS v1.1 report
+
+## Audit of v1.0 (from the brief only; source not inspected)
+- Reported: grammar and symbol inference, prediction of unseen inputs, six PASS. Not re-verified here.
+- Gap: final round trip evaluated local trees, so actual-token decoding was not shown.
+- Fix: decoders here take only received tokens; the harness alone holds the intended tree.
+
+## Protocol
+Tokens: integers and x are literal; operators (and infix brackets) are random opaque names.
+Frame: length(2), space-joined ASCII tokens, CRC-32(4); each byte sent 3 times, bitwise majority.
+Learning: the learner gets tokens plus (x, value) pairs at x = -3, 2, 5, 11, enumerates
+grammar x role assignments, and accepts only a single survivor (else AMBIGUOUS/INCOMPLETE/NONE).
+
+## Shared assumptions
+Integer and x tokens; token boundaries; ASCII and the frame format; exactly ADD/SUB/MUL, binary;
+three candidate grammars; two bracket roles for infix; numeric values as ground truth; same codebase.
+
+## Limitations
+- 100% success is expected: small hypothesis space, exact noise-free teaching data. It verifies the
+  pipeline; it says little about open-ended language discovery.
+- The learner is taught through the transport on a clean channel; noise is measured separately.
+- No retransmission. Teaching is random, not adaptive.
+- Native and learner decoders are separate code by one author in one process: no true isolation.
+- "Discovered" means unique within the assumed hypothesis space.
+
+## Next (v1.2 / v1.3)
+Run agents as separate processes exchanging bytes only; add an unlisted operation and require the
+learner to report NONE, then infer it; add adaptive teaching and compare examples needed.
+
+Licence: not chosen (MIT suggested). Numbers: results/results.json.
+
+========== AGENT MODULE ==========
+"""Speaker (private language) and Learner (sees only tokens and x->y pairs)."""
+import itertools, re
+from .expr import OPS, evaluate
+
+GRAMMARS = ("prefix", "infix", "postfix")   # candidate family: shared assumption
+ROLES = OPS + ("OPEN", "CLOSE")
+LITERAL = re.compile(r"-?\d+$")
+
+class ParseError(ValueError):
+    pass
+
+def is_atom(tok):
+    return tok == "x" or bool(LITERAL.match(tok))
+
+def atom(tok):
+    return "x" if tok == "x" else int(tok)
+
+def serialize(tree, grammar, sym):
+    if not isinstance(tree, tuple):
+        return [str(tree)]
+    op, a, b = tree
+    a, b, o = serialize(a, grammar, sym), serialize(b, grammar, sym), [sym[op]]
+    if grammar == "prefix":
+        return o + a + b
+    if grammar == "postfix":
+        return a + b + o
+    return [sym["OPEN"]] + a + o + b + [sym["CLOSE"]]
+
+def descend(tokens, grammar, roles):
+    """Learner's parser: recursive descent (prefix/infix), stack (postfix)."""
+    if grammar == "postfix":
+        stack = []
+        for t in tokens:
+            if is_atom(t):
+                stack.append(atom(t))
+            elif roles.get(t) in OPS and len(stack) > 1:
+                b, a = stack.pop(), stack.pop()
+                stack.append((roles[t], a, b))
+            else:
+                raise ParseError(t)
+        if len(stack) != 1:
+            raise ParseError("incomplete")
+        return stack[0]
+    pos = 0
+    def take():
+        nonlocal pos
+        if pos >= len(tokens):
+            raise ParseError("incomplete")
+        pos += 1
+        return tokens[pos - 1]
+    def node(depth=0):
+        if depth > 50:
+            raise ParseError("too deep")
+        t = take()
+        if is_atom(t):
+            return atom(t)
+        role = roles.get(t)
+        if grammar == "prefix" and role in OPS:
+            return (role, node(depth + 1), node(depth + 1))
+        if grammar == "infix" and role == "OPEN":
+            a = node(depth + 1)
+            op = roles.get(take())
+            b = node(depth + 1)
+            if op not in OPS or roles.get(take()) != "CLOSE":
+                raise ParseError("bad infix")
+            return (op, a, b)
+        raise ParseError(t)
+    tree = node()
+    if pos != len(tokens):
+        raise ParseError("trailing tokens")
+    return tree
+
+class Speaker:
+    def __init__(self, grammar, rng):
+        self.grammar = grammar
+        names = rng.sample([a + b for a in "bdfgkmpqrtvz" for b in "0123456789"], 5)
+        self.symbols = dict(zip(ROLES, names))
+
+    def say(self, tree):
+        return serialize(tree, self.grammar, self.symbols)
+
+    def understand(self, tokens):
+        """Native decoder, written separately from the learner's parser:
+        a shift-reduce parser over the speaker's own private symbols."""
+        roles = {v: k for k, v in self.symbols.items()}
+        items = [("V", atom(t)) if is_atom(t) else (roles.get(t), None) for t in tokens]
+        if any(k is None for k, _ in items):
+            raise ParseError("unknown token")
+        pattern = {"prefix": ("O", "V", "V"), "postfix": ("V", "V", "O"),
+                   "infix": ("OPEN", "V", "O", "V", "CLOSE")}[self.grammar]
+        stack = []
+        for item in items:
+            stack.append(item)
+            while len(stack) >= len(pattern):
+                tail = stack[-len(pattern):]
+                if tuple("O" if k in OPS else k for k, _ in tail) != pattern:
+                    break
+                op = next(k for k, _ in tail if k in OPS)
+                a, b = [v for k, v in tail if k == "V"]
+                stack[-len(pattern):] = [("V", (op, a, b))]
+        if len(stack) != 1 or stack[0][0] != "V":
+            raise ParseError("incomplete or malformed")
+        return stack[0][1]
+
+class Learner:
+    def __init__(self):
+        self.examples = []          # (tokens, [(x, y), ...])
+        self.survivors = []
+        self.evaluated = 0
+
+    def observe(self, tokens, pairs):
+        self.examples.append((tokens, pairs))
+        opaque = sorted({t for toks, _ in self.examples for t in toks if not is_atom(t)})
+        self.survivors = []
+        for grammar in GRAMMARS:
+            for combo in itertools.permutations(ROLES, len(opaque)):
+                self.evaluated += 1
+                roles = dict(zip(opaque, combo))
+                if all(self._fits(e, grammar, roles) for e in self.examples):
+                    self.survivors.append((grammar, roles))
+
+    @staticmethod
+    def _fits(example, grammar, roles):
+        tokens, pairs = example
+        try:
+            tree = descend(tokens, grammar, roles)
+        except ParseError:
+            return False
+        return all(evaluate(tree, x) == y for x, y in pairs)
+
+    @property
+    def status(self):
+        if not self.survivors:
+            return "NONE"
+        if len(self.survivors) > 1:
+            return "AMBIGUOUS"
+        found = set(self.survivors[0][1].values())
+        needed = set(OPS) | ({"OPEN", "CLOSE"} if self.survivors[0][0] == "infix" else set())
+        return "DISCOVERED" if needed <= found else "INCOMPLETE"
+
+    def _language(self):
+        if self.status != "DISCOVERED":
+            raise ParseError("language not established: " + self.status)
+        return self.survivors[0]
+
+    def compose(self, tree):
+        grammar, roles = self._language()
+        return serialize(tree, grammar, {r: t for t, r in roles.items()})
+
+    def understand(self, tokens):
+        grammar, roles = self._language()
+        return descend(tokens, grammar, roles)
+
+========== EXPRESSION MODULE ==========
+"""Expression trees: the shared numerical substrate (an explicit assumption).
+A tree is 'x', an int, or (op, left, right)."""
+import random
+
+OPS = ("ADD", "SUB", "MUL")
+
+def evaluate(t, x):
+    if t == "x":
+        return x
+    if isinstance(t, int):
+        return t
+    op, a, b = t
+    a, b = evaluate(a, x), evaluate(b, x)
+    return a + b if op == "ADD" else a - b if op == "SUB" else a * b
+
+def random_tree(rng, depth, lo, hi):
+    if depth == 0:
+        return "x" if rng.random() < 0.5 else rng.randint(lo, hi)
+    deep, other = depth - 1, rng.randint(0, depth - 1)
+    kids = [random_tree(rng, deep, lo, hi), random_tree(rng, other, lo, hi)]
+    rng.shuffle(kids)
+    return (rng.choice(OPS), kids[0], kids[1])
+
+========== TRANSPORT MODULE ==========
+"""Frame = length(2) | payload | CRC32(4); every byte sent three times,
+decoded by bitwise majority vote. No sender, grammar or label metadata."""
+import zlib
+
+class TransportError(ValueError):
+    pass
+
+def encode(tokens):
+    payload = " ".join(tokens).encode("ascii")
+    body = len(payload).to_bytes(2, "big") + payload
+    frame = body + zlib.crc32(body).to_bytes(4, "big")
+    return bytes(b for byte in frame for b in (byte, byte, byte))
+
+def decode(wire):
+    if len(wire) % 3 or len(wire) < 18:
+        raise TransportError("truncated")
+    frame = bytes((a & b) | (a & c) | (b & c)
+                  for a, b, c in zip(wire[0::3], wire[1::3], wire[2::3]))
+    body, crc = frame[:-4], frame[-4:]
+    if zlib.crc32(body).to_bytes(4, "big") != crc:
+        raise TransportError("crc mismatch")
+    if int.from_bytes(body[:2], "big") != len(body) - 2:
+        raise TransportError("length mismatch")
+    return body[2:].decode("ascii").split()
+
+def add_noise(wire, ber, rng):
+    out = bytearray(wire)
+    for i in range(len(out)):
+        for bit in range(8):
+            if rng.random() < ber:
+                out[i] ^= 1 << bit
+    return bytes(out)
+
+========== TESTS ==========
+import random, unittest
+from helios import transport
+from helios.agents import Speaker, Learner, ParseError, GRAMMARS, descend
+from helios.expr import random_tree
+from run_experiments import teach, send
+
+class Tests(unittest.TestCase):
+    def test_both_parsers_roundtrip(self):
+        rng = random.Random(1)
+        for g in GRAMMARS:
+            sp = Speaker(g, rng)
+            roles = {t: r for r, t in sp.symbols.items()}
+            for _ in range(300):
+                tree = random_tree(rng, rng.randint(0, 4), -9, 99)
+                self.assertEqual(sp.understand(sp.say(tree)), tree)
+                self.assertEqual(descend(sp.say(tree), g, roles), tree)
+
+    def test_single_bit_errors_corrected(self):
+        wire = transport.encode(["b1", "x", "42"])
+        for i in range(len(wire)):
+            for bit in range(8):
+                bad = bytearray(wire)
+                bad[i] ^= 1 << bit
+                self.assertEqual(transport.decode(bytes(bad)), ["b1", "x", "42"])
+
+    def test_truncated_frames_rejected(self):
+        wire = transport.encode(["b1", "x", "42"])
+        for n in range(len(wire)):
+            with self.assertRaises(transport.TransportError):
+                transport.decode(wire[:n])
+
+    def test_malformed_rejected(self):
+        rng = random.Random(2)
+        for g in GRAMMARS:
+            sp = Speaker(g, rng)
+            msg = sp.say(("ADD", "x", 1))
+            for bad in ([], msg[:-1], msg + ["1"], msg + ["??"]):
+                with self.assertRaises(ParseError):
+                    sp.understand(bad)
+
+    def test_ambiguity_blocks_composing(self):
+        sp = Speaker("prefix", random.Random(3))
+        lr = Learner()
+        lr.observe(sp.say(("ADD", "x", "x")), [(2, 4)])
+        self.assertEqual(lr.status, "AMBIGUOUS")
+        with self.assertRaises(ParseError):
+            lr.compose(("ADD", 1, 2))
+
+    def test_grammar_ambiguity_reported(self):
+        lr = Learner()
+        lr.observe(["7"], [(2, 7)])
+        self.assertEqual({g for g, _ in lr.survivors}, set(GRAMMARS))
+        self.assertEqual(lr.status, "AMBIGUOUS")
+
+    def test_end_to_end_and_determinism(self):
+        for g in GRAMMARS:
+            runs = []
+            for _ in range(2):
+                rng = random.Random(7)
+                sp = Speaker(g, rng)
+                lr, n = teach(sp, rng)
+                self.assertEqual(lr.status, "DISCOVERED")
+                tree = random_tree(rng, 4, 10, 99)
+                self.assertEqual(sp.understand(send(lr.compose(tree))), tree)
+                runs.append((n, lr.survivors))
+            self.assertEqual(*runs)
+
+if __name__ == "__main__":
+    unittest.main()
+
+========== EXPERIMENT RUNNER ==========
+import hashlib, itertools, json, pathlib, platform, random, time
+from helios.expr import random_tree, evaluate
+from helios.agents import Speaker, Learner, ParseError, GRAMMARS
+from helios import transport
+
+XS = (-3, 2, 5, 11)
+
+def teach(speaker, rng, limit=40):
+    learner = Learner()
+    for n in range(1, limit + 1):
+        tree = random_tree(rng, rng.randint(1, 2), 0, 9)
+        wire = transport.encode(speaker.say(tree))
+        learner.observe(transport.decode(wire), [(x, evaluate(tree, x)) for x in XS])
+        if learner.status == "DISCOVERED":
+            break
+    return learner, n
+
+def send(tokens):
+    return transport.decode(transport.encode(tokens))
+
+def direction(speaker, rng):
+    """One learner, one native speaker: teach, compose, comprehend."""
+    start = time.perf_counter()
+    learner, n = teach(speaker, rng)
+    r = {"observations": n, "status": learner.status, "hypotheses": learner.evaluated,
+         "grammar_ok": False, "symbols_ok": False, "compose_ok": False,
+         "compose_value_ok": False, "comprehend_ok": False}
+    if learner.status == "DISCOVERED":
+        grammar, roles = learner.survivors[0]
+        r["grammar_ok"] = grammar == speaker.grammar
+        r["symbols_ok"] = all(speaker.symbols[role] == t for t, role in roles.items())
+        # learner -> native: unseen depth, unseen constants
+        tree = random_tree(rng, 4, 10, 99)
+        got = speaker.understand(send(learner.compose(tree)))
+        r["compose_ok"] = got == tree
+        r["compose_value_ok"] = all(evaluate(got, x) == evaluate(tree, x) for x in (-17, 13, 101))
+        # native -> learner challenge
+        tree, q = random_tree(rng, 4, 10, 99), rng.randint(100, 999)
+        got = learner.understand(send(speaker.say(tree)))
+        r["comprehend_ok"] = got == tree and evaluate(got, q) == evaluate(tree, q)
+    r["seconds"] = time.perf_counter() - start
+    return r
+
+def round_trips(seeds=200):
+    out = {}
+    for ga, gb in itertools.product(GRAMMARS, repeat=2):
+        if ga == gb and ga != "prefix":
+            continue
+        rows = []
+        for seed in range(seeds if (ga, gb) == ("prefix", "infix") else 30):
+            rng = random.Random(f"{ga}-{gb}-{seed}")
+            a, b = Speaker(ga, rng), Speaker(gb, rng)
+            rows += [direction(a, rng), direction(b, rng)]
+        n = len(rows)
+        s = {"directions": n}
+        for k in ("grammar_ok", "symbols_ok", "compose_ok", "compose_value_ok", "comprehend_ok"):
+            s[k] = sum(r[k] for r in rows)
+        s["inconclusive"] = sum(r["status"] != "DISCOVERED" for r in rows)
+        for k in ("observations", "hypotheses"):
+            v = sorted(r[k] for r in rows)
+            s[k] = {"min": v[0], "median": v[n // 2], "max": v[-1]}
+        s["total_seconds"] = round(sum(r["seconds"] for r in rows), 2)
+        out[f"A={ga},B={gb}"] = s
+    return out
+
+def noise(trials=2000):
+    out = {}
+    for ber in (0.001, 0.01, 0.05, 0.1):
+        rng = random.Random(f"noise-{ber}")
+        c = {"trials": trials, "corrupted": 0, "recovered": 0, "rejected": 0, "silent_wrong": 0}
+        for _ in range(trials):
+            sp = Speaker(rng.choice(GRAMMARS), rng)
+            msg = sp.say(random_tree(rng, 3, 0, 99))
+            wire = transport.encode(msg)
+            rx = transport.add_noise(wire, ber, rng)
+            c["corrupted"] += rx != wire
+            try:
+                got = transport.decode(rx)
+                if got != msg:
+                    c["silent_wrong"] += 1
+                elif rx != wire:
+                    c["recovered"] += 1
+            except (transport.TransportError, UnicodeDecodeError):
+                c["rejected"] += 1
+        out[str(ber)] = c
+    return out
+
+def controls(trials=100):
+    """Negative controls: each should FAIL to succeed."""
+    c = {"trials": trials, "wrong_labels_discovered": 0, "single_x2_example_not_ambiguous": 0,
+         "tampered_token_accepted_as_original": 0, "truncated_tokens_accepted": 0}
+    for seed in range(trials):
+        rng = random.Random(f"control-{seed}")
+        sp = Speaker(GRAMMARS[seed % 3], rng)
+        # y values taken from unrelated expressions
+        learner = Learner()
+        for _ in range(12):
+            learner.observe(sp.say(random_tree(rng, 2, 0, 9)),
+                            [(x, rng.randint(-10**6, 10**6)) for x in XS])
+        c["wrong_labels_discovered"] += learner.status == "DISCOVERED"
+        # 2+2 == 2*2
+        amb = Learner()
+        amb.observe(sp.say(("ADD", "x", "x")), [(2, 4)])
+        c["single_x2_example_not_ambiguous"] += amb.status != "AMBIGUOUS"
+        # change one operator in the transmitted tokens, keeping a valid CRC
+        tree = random_tree(rng, 3, 0, 9)
+        msg = sp.say(tree)
+        ops = [sp.symbols[o] for o in ("ADD", "SUB", "MUL")]
+        i = next(i for i, t in enumerate(msg) if t in ops)
+        msg[i] = ops[(ops.index(msg[i]) + 1) % 3]
+        c["tampered_token_accepted_as_original"] += sp.understand(send(msg)) == tree
+        try:
+            sp.understand(send(sp.say(tree)[:-1]))
+            c["truncated_tokens_accepted"] += 1
+        except ParseError:
+            pass
+    return c
+
+def source_hashes():
+    return {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(pathlib.Path(".").rglob("*.py"))}
+
+if __name__ == "__main__":
+    t0 = time.perf_counter()
+    res = {"python": platform.python_version(), "source_sha256": source_hashes(),
+           "round_trip": round_trips(), "noise": noise(), "controls": controls()}
+    res["total_seconds"] = round(time.perf_counter() - t0, 2)
+    pathlib.Path("results").mkdir(exist_ok=True)
+    pathlib.Path("results/results.json").write_text(json.dumps(res, indent=2))
+    print(json.dumps({k: v for k, v in res.items() if k != "source_sha256"}, indent=1))

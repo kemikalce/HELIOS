@@ -1,0 +1,46 @@
+==========================================================
+PROJECT HELIOS - PROTOTYPE v0.3
+COMPOSITIONAL MATHEMATICAL LANGUAGE
+==========================================================
+
+[1] TEACHING THE RECEIVER
+  Symbol 17 inferred as addition
+  Symbol 18 inferred as multiplication
+  Teaching records recovered: 6
+  Corrected bit groups: 3
+
+[2] SENDER SENDS A NESTED EXPRESSION
+  Expression: ((7 + 4) * 3)
+  Receiver reconstructed: ((7 + 4) * 3)
+  Receiver calculates: 33
+  Sender verification: PASS
+
+[3] TESTING A DEEPER EXPRESSION
+  Expression: (((2 + 3) * 4) + 5)
+  Receiver calculates: 25
+  Deeper composition: PASS
+
+[4] RECEIVER CREATES ITS OWN CHALLENGE
+  Receiver sends: ((3 * 4) + 5)
+  Sender's answer: 17
+  Receiver verification: PASS
+
+==========================================================
+HELIOS v0.3 TEST RESULTS
+==========================================================
+Symbol inference: PASS
+Expression-tree encoding: PASS
+Expression-tree decoding: PASS
+Nested mathematical composition: PASS
+Deeper expression composition: PASS
+Reverse challenge-response: PASS
+
+LIMITATIONS
+- The expression-tree format is predefined.
+- The receiver learns operation meanings,
+  but does not invent its own grammar.
+- Both sides share the structural encoding rules.
+- This is not evidence of extraterrestrial contact.
+
+PROJECT HELIOS v0.3: COMPLETE
+No external transmission was performed.

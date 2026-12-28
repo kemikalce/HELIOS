@@ -1,0 +1,12 @@
+test_ambiguity_blocks_composing (tests.test_helios.Tests.test_ambiguity_blocks_composing) ... ok
+test_both_parsers_roundtrip (tests.test_helios.Tests.test_both_parsers_roundtrip) ... ok
+test_end_to_end_and_determinism (tests.test_helios.Tests.test_end_to_end_and_determinism) ... ok
+test_grammar_ambiguity_reported (tests.test_helios.Tests.test_grammar_ambiguity_reported) ... ok
+test_malformed_rejected (tests.test_helios.Tests.test_malformed_rejected) ... ok
+test_single_bit_errors_corrected (tests.test_helios.Tests.test_single_bit_errors_corrected) ... ok
+test_truncated_frames_rejected (tests.test_helios.Tests.test_truncated_frames_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.826s
+
+OK

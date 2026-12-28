@@ -1,0 +1,94 @@
+====================================================================
+PROJECT HELIOS - PROTOTYPE v1.0
+UNKNOWN MATHEMATICAL GRAMMAR DISCOVERY
+====================================================================
+
+[1] INITIALISING AGENTS
+  Agent A: Private prefix representation
+  Agent B: Private infix representation
+  Receiver grammar knowledge: NONE
+  Shared operation-symbol meanings: NONE
+
+[2] AGENT A TEACHES AGENT B
+
+[Agent A -> Agent B]
+-------------------------------------------------------
+  Message integrity: PASS
+  Corrected bit groups: 3
+  Received unfamiliar expression:
+  @52 @41 X X @52 @41 X 2 1
+  Received mathematical observations:
+    input=1 -> output=4
+    input=2 -> output=9
+    input=3 -> output=16
+    input=4 -> output=25
+
+  Testing candidate grammars:
+    PREFIX: structurally valid
+    POSTFIX: rejected
+    INFIX: rejected
+
+  Discovered grammar: PREFIX
+  Discovered @41: multiplication
+  Discovered @52: addition
+
+  Independent holdout verification:
+  x=5: receiver=36 | sender=36 | PASS
+  x=7: receiver=64 | sender=64 | PASS
+  x=11: receiver=144 | sender=144 | PASS
+
+[3] AGENT B TEACHES AGENT A
+
+[Agent B -> Agent A]
+-------------------------------------------------------
+  Message integrity: PASS
+  Corrected bit groups: 5
+  Received unfamiliar expression:
+  ( ( ( 3 @73 X ) @73 X ) @91 ( 4 @88 X ) )
+  Received mathematical observations:
+    input=1 -> output=6
+    input=2 -> output=14
+    input=3 -> output=28
+    input=4 -> output=48
+
+  Testing candidate grammars:
+    PREFIX: rejected
+    POSTFIX: rejected
+    INFIX: structurally valid
+
+  Discovered grammar: INFIX
+  Discovered @73: multiplication
+  Discovered @88: subtraction
+  Discovered @91: addition
+
+  Independent holdout verification:
+  x=6: receiver=106 | sender=106 | PASS
+  x=8: receiver=188 | sender=188 | PASS
+  x=12: receiver=424 | sender=424 | PASS
+
+[4] AGENTS CONSTRUCT NEW EXPRESSIONS
+  Agent B constructed expression for Agent A:
+  @52 1 @52 @41 2 X @41 X X
+  Agent A constructed expression for Agent B:
+  ( ( 4 @88 X ) @91 ( X @73 ( 3 @73 X ) ) )
+
+[5] BIDIRECTIONAL LANGUAGE TEST
+  Agent A: receiver prediction=196 | sender answer=196
+  Agent B: receiver prediction=854 | sender answer=854
+
+====================================================================
+HELIOS v1.0 TEST RESULTS
+====================================================================
+Agent A grammar discovery: PASS
+Agent B grammar discovery: PASS
+Unknown operation discovery: PASS
+Independent holdout verification: PASS
+New expression construction: PASS
+Bidirectional expression verification: PASS
+
+Total corrected bit groups: 13
+
+====================================================================
+PROJECT HELIOS v1.0: COMPLETE
+No external transmission was performed.
+====================================================================

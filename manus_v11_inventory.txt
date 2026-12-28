@@ -1,0 +1,11 @@
+/data/data/com.termux/files/home/HELIOS/manus_v11/helios_v1_1/README.md
+/data/data/com.termux/files/home/HELIOS/manus_v11/helios_v1_1/docs/REPORT.md
+/data/data/com.termux/files/home/HELIOS/manus_v11/helios_v1_1/helios/__init__.py
+/data/data/com.termux/files/home/HELIOS/manus_v11/helios_v1_1/helios/agents.py
+/data/data/com.termux/files/home/HELIOS/manus_v11/helios_v1_1/helios/expr.py
+/data/data/com.termux/files/home/HELIOS/manus_v11/helios_v1_1/helios/transport.py
+/data/data/com.termux/files/home/HELIOS/manus_v11/helios_v1_1/results/results.json
+/data/data/com.termux/files/home/HELIOS/manus_v11/helios_v1_1/results/test_log.txt
+/data/data/com.termux/files/home/HELIOS/manus_v11/helios_v1_1/run_experiments.py
+/data/data/com.termux/files/home/HELIOS/manus_v11/helios_v1_1/tests/__init__.py
+/data/data/com.termux/files/home/HELIOS/manus_v11/helios_v1_1/tests/test_helios.py

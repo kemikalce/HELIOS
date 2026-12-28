@@ -1,0 +1,192 @@
+{
+  "python": "3.14.11",
+  "source_sha256": {
+    "helios/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "helios/agents.py": "9b65c3ba58a80141e6917850b8882b3251b1743395636259e1bc3bf17756623a",
+    "helios/expr.py": "604296441d14e1edfdd91f96d1918e09db1fa84cb8b8054524b760a29a477f7c",
+    "helios/transport.py": "f74b0395abb359ec895f590749bbb1bc50001449766b77a29235f0cc39fc9e1a",
+    "run_experiments.py": "ce014ca03d4092a059b99cc1c43540eaed996d24bda1d00fd8529322230fb58c",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_helios.py": "88b468d60509d8d3978cfa7c1a10db6cb4109becc0859985b1e62eca009ce28c"
+  },
+  "round_trip": {
+    "A=prefix,B=prefix": {
+      "directions": 60,
+      "grammar_ok": 60,
+      "symbols_ok": 60,
+      "compose_ok": 60,
+      "compose_value_ok": 60,
+      "comprehend_ok": 60,
+      "inconclusive": 0,
+      "observations": {
+        "min": 1,
+        "median": 3,
+        "max": 11
+      },
+      "hypotheses": {
+        "min": 180,
+        "median": 255,
+        "max": 900
+      },
+      "total_seconds": 1.13
+    },
+    "A=prefix,B=infix": {
+      "directions": 400,
+      "grammar_ok": 400,
+      "symbols_ok": 400,
+      "compose_ok": 400,
+      "compose_value_ok": 400,
+      "comprehend_ok": 400,
+      "inconclusive": 0,
+      "observations": {
+        "min": 1,
+        "median": 3,
+        "max": 13
+      },
+      "hypotheses": {
+        "min": 180,
+        "median": 540,
+        "max": 4320
+      },
+      "total_seconds": 15.31
+    },
+    "A=prefix,B=postfix": {
+      "directions": 60,
+      "grammar_ok": 60,
+      "symbols_ok": 60,
+      "compose_ok": 60,
+      "compose_value_ok": 60,
+      "comprehend_ok": 60,
+      "inconclusive": 0,
+      "observations": {
+        "min": 1,
+        "median": 3,
+        "max": 8
+      },
+      "hypotheses": {
+        "min": 180,
+        "median": 255,
+        "max": 555
+      },
+      "total_seconds": 0.92
+    },
+    "A=infix,B=prefix": {
+      "directions": 60,
+      "grammar_ok": 60,
+      "symbols_ok": 60,
+      "compose_ok": 60,
+      "compose_value_ok": 60,
+      "comprehend_ok": 60,
+      "inconclusive": 0,
+      "observations": {
+        "min": 1,
+        "median": 4,
+        "max": 7
+      },
+      "hypotheses": {
+        "min": 195,
+        "median": 450,
+        "max": 2160
+      },
+      "total_seconds": 2.2
+    },
+    "A=infix,B=postfix": {
+      "directions": 60,
+      "grammar_ok": 60,
+      "symbols_ok": 60,
+      "compose_ok": 60,
+      "compose_value_ok": 60,
+      "comprehend_ok": 60,
+      "inconclusive": 0,
+      "observations": {
+        "min": 1,
+        "median": 3,
+        "max": 14
+      },
+      "hypotheses": {
+        "min": 195,
+        "median": 390,
+        "max": 3060
+      },
+      "total_seconds": 2.31
+    },
+    "A=postfix,B=prefix": {
+      "directions": 60,
+      "grammar_ok": 60,
+      "symbols_ok": 60,
+      "compose_ok": 60,
+      "compose_value_ok": 60,
+      "comprehend_ok": 60,
+      "inconclusive": 0,
+      "observations": {
+        "min": 1,
+        "median": 3,
+        "max": 11
+      },
+      "hypotheses": {
+        "min": 180,
+        "median": 255,
+        "max": 735
+      },
+      "total_seconds": 1.06
+    },
+    "A=postfix,B=infix": {
+      "directions": 60,
+      "grammar_ok": 60,
+      "symbols_ok": 60,
+      "compose_ok": 60,
+      "compose_value_ok": 60,
+      "comprehend_ok": 60,
+      "inconclusive": 0,
+      "observations": {
+        "min": 1,
+        "median": 3,
+        "max": 7
+      },
+      "hypotheses": {
+        "min": 195,
+        "median": 495,
+        "max": 2520
+      },
+      "total_seconds": 2.26
+    }
+  },
+  "noise": {
+    "0.001": {
+      "trials": 2000,
+      "corrupted": 1196,
+      "recovered": 1195,
+      "rejected": 1,
+      "silent_wrong": 0
+    },
+    "0.01": {
+      "trials": 2000,
+      "corrupted": 1999,
+      "recovered": 1819,
+      "rejected": 180,
+      "silent_wrong": 0
+    },
+    "0.05": {
+      "trials": 2000,
+      "corrupted": 2000,
+      "recovered": 244,
+      "rejected": 1756,
+      "silent_wrong": 0
+    },
+    "0.1": {
+      "trials": 2000,
+      "corrupted": 2000,
+      "recovered": 1,
+      "rejected": 1999,
+      "silent_wrong": 0
+    }
+  },
+  "controls": {
+    "trials": 100,
+    "wrong_labels_discovered": 0,
+    "single_x2_example_not_ambiguous": 0,
+    "tampered_token_accepted_as_original": 0,
+    "truncated_tokens_accepted": 0
+  },
+  "total_seconds": 49.22
+}
