@@ -1,0 +1,17 @@
+ v13/agent_a.py                   |  62 +++++++++++++++
+ v13/agent_a_ambiguous.py         |  62 +++++++++++++++
+ v13/agent_a_unknown.py           |  62 +++++++++++++++
+ v13/agent_b.py                   | 157 ++++++++++++++++++++++++++++++++++++++
+ v13/agent_b_ambiguous.py         | 158 +++++++++++++++++++++++++++++++++++++++
+ v13/agent_b_forced_ambiguity.py  | 158 +++++++++++++++++++++++++++++++++++++++
+ v13/agent_b_unknown.py           | 157 ++++++++++++++++++++++++++++++++++++++
+ v13/ambiguity_inspection.txt     |  23 ++++++
+ v13/ambiguity_library_check.txt  |  47 ++++++++++++
+ v13/ambiguity_results.txt        |  18 +++++
+ v13/ambiguous_results.txt        |  16 ++++
+ v13/first_experiment.txt         |  21 ++++++
+ v13/forced_ambiguity_results.txt |  19 +++++
+ v13/preparation.txt              |  22 ++++++
+ v13/run_v13.py                   |  20 +++++
+ v13/unknown_rule_results.txt     |  16 ++++
+ 16 files changed, 1018 insertions(+)

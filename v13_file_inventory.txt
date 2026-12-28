@@ -1,0 +1,16 @@
+v13/agent_a.py
+v13/agent_a_ambiguous.py
+v13/agent_a_unknown.py
+v13/agent_b.py
+v13/agent_b_ambiguous.py
+v13/agent_b_forced_ambiguity.py
+v13/agent_b_unknown.py
+v13/ambiguity_inspection.txt
+v13/ambiguity_library_check.txt
+v13/ambiguity_results.txt
+v13/ambiguous_results.txt
+v13/first_experiment.txt
+v13/forced_ambiguity_results.txt
+v13/preparation.txt
+v13/run_v13.py
+v13/unknown_rule_results.txt
