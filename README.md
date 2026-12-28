@@ -1,2 +1,120 @@
 # HELIOS
-Mathematical First-Contact and Autonomous Hypothesis Discovery Research
+## Mathematical First-Contact and Autonomous Hypothesis Discovery Research
+
+HELIOS is an experimental research project investigating how computational agents can discover unfamiliar mathematical systems through observation, communication, hypothesis generation, experimentation, and prediction.
+
+## Research Question
+
+Can an intelligent system independently discover an unknown mathematical system without being given its underlying rules?
+
+## Research Objectives
+
+- Discover mathematical relationships from observations.
+- Infer unfamiliar mathematical operation symbols.
+- Develop compositional mathematical representations.
+- Enable independent agents to communicate mathematical information.
+- Generate competing mathematical hypotheses.
+- Select informative experimental questions.
+- Eliminate contradicted hypotheses.
+- Predict unseen mathematical observations.
+- Preserve ambiguity when evidence is insufficient.
+- Detect when no supported hypothesis remains.
+
+## Development History
+
+### v1.1 — Independent Decoding
+Established the initial mathematical communication framework.
+
+### v1.2 — Mathematical Representation
+Expanded unfamiliar mathematical representation and inference.
+
+### v1.3 — Compositional Mathematical Language
+Introduced nested expressions and inference of unknown operation symbols.
+
+### v1.4 — Active Mathematical Learning
+Introduced active questioning and learning from observations.
+
+### v1.5 — Autonomous Hypothesis Discovery
+Introduced structured hypothesis generation, testing, prediction, and elimination.
+
+## v1.5 Experimental Results
+
+| Experiment | Status |
+|---|---|
+| Polynomial hypothesis testing | PASS |
+| Exponential hypothesis testing | PASS |
+| Periodic hypothesis testing | PASS |
+| Unseen prediction | PASS |
+| Competing hypotheses | PASS |
+| Contradiction elimination | PASS |
+| Single candidate retention | PASS |
+| Ambiguity preservation | PASS |
+| Unknown detection | PASS |
+
+These results demonstrate successful execution of the implemented test cases, not unrestricted mathematical intelligence.
+
+## Architecture
+
+The intended discovery pipeline:
+
+1. Acquire observations.
+2. Analyze mathematical relationships.
+3. Generate hypotheses.
+4. Select informative questions.
+5. Evaluate predictions.
+6. Identify contradictions.
+7. Eliminate unsupported candidates.
+8. Preserve unresolved ambiguity.
+9. Validate against unseen observations.
+
+## Research Principles
+
+**Evidence before certainty:** Conclusions must be supported by observations.
+
+**Uncertainty before invention:** The system must not invent explanations when evidence is insufficient.
+
+**Prediction before confidence:** Hypotheses must face unseen experimental observations.
+
+## Current Limitations
+
+HELIOS remains an experimental prototype.
+
+- Hypothesis families are currently bounded.
+- Finite observations may support multiple explanations.
+- Passing tests do not establish general mathematical intelligence.
+- Independent validation and broader generalization remain necessary.
+
+## v1.6 Research Roadmap
+
+Proposed directions:
+
+- Expand mathematical hypothesis families.
+- Improve autonomous question selection.
+- Investigate more efficient hypothesis elimination.
+- Test generalization across different data distributions.
+- Introduce independent evaluation datasets.
+- Measure prediction accuracy.
+- Investigate uncertainty calibration.
+- Improve reproducibility.
+- Expand multi-agent mathematical collaboration.
+
+These are research objectives, not completed capabilities.
+
+## Research Significance
+
+HELIOS explores connections between active learning, scientific reasoning, inductive inference, symbol grounding, mathematical discovery, and multi-agent communication.
+
+Its long-term ambition is to investigate how computational agents can construct mathematical understanding through systematic experimentation.
+
+## Repository
+
+https://github.com/kemikalce/HELIOS
+
+Current generation: v1.5  
+Next proposed generation: v1.6
+
+## Contributing
+
+Contributions involving reproducible experiments, independent validation, mathematical inference, and improvements to the discovery architecture are welcome.
+
+Research claims should be supported by documented and independently verifiable experiments.
