@@ -1,0 +1,32 @@
+PROJECT HELIOS v1.2
+===================
+Sender and receiver: separate processes
+Communication: encoded byte stream
+Sender's private rule: not supplied to receiver
+Receiver's result:
+{
+  "status": "DISCOVERED_WITHIN_DEGREE_3_MODEL",
+  "training_observations": 4,
+  "finite_difference_coefficients": [
+    1,
+    3,
+    6,
+    6
+  ],
+  "predictions": [
+    [
+      4,
+      73
+    ],
+    [
+      7,
+      358
+    ],
+    [
+      11,
+      1354
+    ]
+  ]
+}
+Independent sender verification:
+{"verification": "PASS", "tests": 3}
