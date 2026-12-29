@@ -37,6 +37,20 @@ Introduced active questioning and learning from observations.
 ### v1.5 — Autonomous Hypothesis Discovery
 Introduced structured hypothesis generation, testing, prediction, and elimination.
 
+### v1.6 — Hypothesis Regeneration
+Hypotheses are rebuilt from all observations after every answer, so a rejected first guess no longer ends in UNKNOWN. A polynomial is accepted only with at least one point beyond what is needed to fit it, and trailing zero coefficients are trimmed.
+
+The controller currently queries consecutive inputs and does not use the v1.5 question selector, because the engine only accepts consecutive data.
+
+## Running v1.6
+
+Requires Python 3.8 or later.
+
+```bash
+cd v16
+for t in test_*.py; do python "$t"; done
+```
+
 ## v1.5 Experimental Results
 
 | Experiment | Status |
@@ -84,12 +98,12 @@ HELIOS remains an experimental prototype.
 - Passing tests do not establish general mathematical intelligence.
 - Independent validation and broader generalization remain necessary.
 
-## v1.6 Research Roadmap
+## v1.7 Research Roadmap
 
 Proposed directions:
 
 - Expand mathematical hypothesis families.
-- Improve autonomous question selection.
+- Restore informative question selection by supporting non-consecutive inputs.
 - Investigate more efficient hypothesis elimination.
 - Test generalization across different data distributions.
 - Introduce independent evaluation datasets.
@@ -110,8 +124,12 @@ Its long-term ambition is to investigate how computational agents can construct 
 
 https://github.com/kemikalce/HELIOS
 
-Current generation: v1.5  
-Next proposed generation: v1.6
+Current generation: v1.6  
+Next proposed generation: v1.7
+
+## License
+
+MIT. See [LICENSE](LICENSE).
 
 ## Contributing
 
