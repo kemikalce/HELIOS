@@ -42,6 +42,21 @@ Hypotheses are rebuilt from all observations after every answer, so a rejected f
 
 The controller currently queries consecutive inputs and does not use the v1.5 question selector, because the engine only accepts consecutive data.
 
+### v1.7 — Experimental Discovery Controller
+A modular controller that accepts non-consecutive inputs, selects the experiment with the highest information gain, keeps training, active and holdout data separate, and reports evidence for each candidate. See [v17/ARCHITECTURE.md](v17/ARCHITECTURE.md) and the [E01 report](v17/experiments/evaluation_reports/E01_report.md).
+
+Known limitations:
+
+- Polynomial candidates of several degrees can describe the same rule, so data such as 3x + 1 can end INCONCLUSIVE.
+- Each run is one cycle. Hypotheses are not regenerated after the active observation, unlike v1.6.
+
+## Running v1.7
+
+```bash
+cd v17
+for t in tests/test_*.py; do PYTHONPATH=. python "$t"; done
+```
+
 ## Running v1.6
 
 Requires Python 3.8 or later.
@@ -98,21 +113,11 @@ HELIOS remains an experimental prototype.
 - Passing tests do not establish general mathematical intelligence.
 - Independent validation and broader generalization remain necessary.
 
-## v1.7 Research Roadmap
+## v1.8 Research Roadmap
 
-Proposed directions:
-
-- Expand mathematical hypothesis families.
-- Restore informative question selection by supporting non-consecutive inputs.
-- Investigate more efficient hypothesis elimination.
-- Test generalization across different data distributions.
-- Introduce independent evaluation datasets.
-- Measure prediction accuracy.
-- Investigate uncertainty calibration.
-- Improve reproducibility.
-- Expand multi-agent mathematical collaboration.
-
-These are research objectives, not completed capabilities.
+- Remove duplicate polynomial candidates and require a spare point before accepting a polynomial.
+- Regenerate hypotheses and repeat experiments until resolved or a query limit is reached.
+- Add benchmarks where eligible inputs differ in information gain.
 
 ## Research Significance
 
@@ -124,8 +129,8 @@ Its long-term ambition is to investigate how computational agents can construct 
 
 https://github.com/kemikalce/HELIOS
 
-Current generation: v1.6  
-Next proposed generation: v1.7
+Current generation: v1.7  
+Next proposed generation: v1.8
 
 ## License
 
